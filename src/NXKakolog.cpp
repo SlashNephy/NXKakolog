@@ -381,6 +381,7 @@ INT_PTR CNXKakolog::ProcessMainDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM l
         case TIMER_ID_CHECK_PLAYING:
             if (CheckPlaying()) {
                 KillTimer(hDlg, TIMER_ID_CHECK_PLAYING);
+                SendMessage(hDlg, WM_COMMAND, IDC_BUTTON_DOWNLOAD, 0);
             }
             break;
         case TIMER_ID_DONE_POSCHANGE:
@@ -475,6 +476,9 @@ LRESULT CALLBACK CNXKakolog::EventCallback(UINT Event, LPARAM lParam1, LPARAM lP
     static_cast<void>(lParam2);
     CNXKakolog &this_ = *static_cast<CNXKakolog*>(pClientData);
     switch (Event) {
+    case TVTest::EVENT_STARTUPDONE:
+        this_.EnablePlugin();
+        break;
     case TVTest::EVENT_PLUGINENABLE:
         // プラグインの有効状態が変化した
         return lParam1 ? this_.EnablePlugin() : this_.DisablePlugin();
